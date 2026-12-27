@@ -2,7 +2,7 @@
 
 Measures the thrust curve of 24mm solid rocket motor, then calculates total impulse, average thrust and specific impulse.
 
-**Status:** Software bench-tested with a potentiometer in place of the load cell (320 Hz, no gaps over 5 ms). Hardware build in progress.
+**Status:** Software tested with a potentiometer in place of load cell. Hardware build in progress.
 
 ## How it works
 
