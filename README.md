@@ -16,10 +16,10 @@ The ignition circuit is separate from the DAQ.
 
 | File | Purpose |
 |---|---|
-| `src/main.cpp` | Uno firmware: timestamps each reading and streams it over USB |
-| `python/logger.py` | Records readings to `data/testNNN.csv` |
-| `python/check.py` | Reports sample rate and timing gaps |
-| `python/analyze.py` | Finds the burn, corrects for propellant mass loss, and plots the results |
+| `src/main.cpp` | Microcontroller firmware (Arduino UNO): timestamps each reading and streams it over USB |
+| `python/logger.py` | Records readings to `data/test###.csv` |
+| `python/check.py` | Reports sample rate and gaps |
+| `python/analyze.py` | Calculates burn metrics, corrects for propellant mass loss, plots the results |
 
 ## Usage
 
