@@ -24,10 +24,7 @@ The ignition circuit is separate from the DAQ.
 ## Usage
 
 1. Upload the firmware with PlatformIO. In `main.cpp`, set `SIMULATE` to 0 for the load cell or 1 for a potentiometer on A0.
-2. Install the Python packages:
-   ```
-   pip install pyserial "numpy>=2.0" pandas matplotlib
-   ```
+2. Requires Python 3 with pyserial, numpy (2.0+), pandas and matplotlib.
 3. Set `PORT` in `logger.py` to the Uno's COM port.
 4. Run from the main folder:
    ```
