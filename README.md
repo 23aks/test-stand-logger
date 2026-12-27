@@ -1,6 +1,6 @@
 # Solid Rocket Motor Test Stand
 
-Measures the thrust curve of an Estes D12 motor, then calculates total impulse, average thrust and specific impulse.
+Measures the thrust curve of 24mm solid rocket motor, then calculates total impulse, average thrust and specific impulse.
 
 **Status:** Software bench-tested with a potentiometer in place of the load cell (320 Hz, no gaps over 5 ms). Hardware build in progress.
 
@@ -10,7 +10,7 @@ Load cell (10 kg) → Qwiic Scale (NAU7802) → level shifter → Arduino Uno �
 
 ![Wiring diagram](docs/wiring-diagram.png)
 
-The ignition circuit is completely separate from the data system.
+The ignition circuit is separate from the DAQ.
 
 ## Files
 
