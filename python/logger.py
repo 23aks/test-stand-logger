@@ -2,7 +2,7 @@ import time
 from pathlib import Path
 import serial
 
-PORT = "COM3"     # check Device Manager > Ports for the Uno's COM number
+PORT = "COM3"    
 BAUD = 115200
 
 def next_path():
@@ -13,7 +13,7 @@ def next_path():
     return Path(f"data/test{n:03d}.csv")
 
 with serial.Serial(PORT, BAUD, timeout=1) as ser:
-    time.sleep(2)              # the Uno resets when the port opens
+    time.sleep(2)
     ser.reset_input_buffer()
     input("Press Enter to START logging...")
     ser.write(b"s")
@@ -25,13 +25,13 @@ with serial.Serial(PORT, BAUD, timeout=1) as ser:
             while True:
                 line = ser.readline().decode(errors="ignore").strip()
                 if line.startswith("#"):
-                    print(line)            # status message
+                    print(line)            
                     continue
                 if line.count(",") != 1:
-                    continue               # skip empty or garbled lines
+                    continue               
                 f.write(line + "\n")
                 n += 1
-                if n % 320 == 0:           # about once per second
+                if n % 320 == 0:           
                     print(f"{n} samples, raw = {line.split(',')[1]}")
         except KeyboardInterrupt:
             ser.write(b"x")

@@ -5,10 +5,10 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 g = 9.81            # m/s^2
-k = 3100             # calibration constant, counts per newton
+k = 3100            # calibration constant, counts per newton
 baseline_t = 5      # seconds, time of baseline measurement
-burn_thresh = 0.05  # burn = thrust above 5% of peak
-mp = 0.024          # kg, propellant mass
+burn_thresh = 0.05  # burn = thrust above 5% of peak thrust
+mp = 0.024          # propellant mass, kg
 
 cert = {"F_peak": 32.9, "t_b": 1.6, "I_t": 20.0, "F_avg": 12.5, "Isp": 84.0}
 units = {"F_peak": "N", "t_b": "s", "I_t": "N*s", "F_avg": "N", "Isp": "s"}
@@ -19,7 +19,6 @@ def load(path):
     raw = np.array(df['raw'])
     return t, raw
 
-
 def tare(t, raw):
     base = t < baseline_t
     baseline_mean = np.mean(raw[base])
@@ -27,11 +26,9 @@ def tare(t, raw):
     rawstd = np.std(raw[base])
     return raw, rawstd
 
-
 def to_newtons(raw):
     thrust = raw / k
     return thrust
-
 
 def detect_burn(t, thrust):
     peak = np.max(thrust)
@@ -39,7 +36,6 @@ def detect_burn(t, thrust):
     i_start = above[0]
     i_end = above[-1]
     return i_start, i_end
-
 
 def correct_mass_loss(t, thrust, i_start, i_end, m_prop, iterations=3):
     F = thrust.copy()
@@ -51,35 +47,28 @@ def correct_mass_loss(t, thrust, i_start, i_end, m_prop, iterations=3):
         # Impulse I(t) with the trapezoid rule
         dI = 0.5 * (F_burn[1:] + F_burn[:-1]) * np.diff(t_burn)
         I = np.concatenate(([0.0], np.cumsum(dI)))
-
         # Fraction of propellant burned at every sample
-        frac = np.zeros_like(thrust, dtype=float)    # 0 before ignition
-        frac[i_start:i_end+1] = I / I[-1]            # 0 -> 1 during burn
-        frac[i_end+1:] = 1.0                         # all gone after
-
+        frac = np.zeros_like(thrust, dtype=float)    
+        frac[i_start:i_end+1] = I / I[-1]            
+        frac[i_end+1:] = 1.0                         
         # Corrected thrust = measured + weight lost so far
         F = thrust + m_prop * g * frac
-
-    return F
-
+        return F
 
 def metrics(t, thrust_corr, i_start, i_end, mp):
     t_burn = t[i_start:i_end + 1]
     F_burn = thrust_corr[i_start:i_end + 1]
-
     i_peak = i_start + np.argmax(F_burn)
     t_b = t[i_end] - t[i_start]
     I_t = np.trapezoid(F_burn, t_burn)
-
     return {
         "F_peak": thrust_corr[i_peak],
         "t_b": t_b,
         "I_t": I_t,
         "F_avg": I_t / t_b,
         "Isp": I_t / (mp * g),
-        "t_peak": t[i_peak] - t[i_start],   # time of peak after ignition
+        "t_peak": t[i_peak] - t[i_start],  
     }
-
 
 def report(res, noise_N, path):
     print(f"\n=== {path.name} ===")
@@ -90,7 +79,6 @@ def report(res, noise_N, path):
         print(f"{name:<8}{meas:>10.2f}{c:>11.2f}{err:>+8.1f}%  {units[name]}")
     print(f"\ntime to peak:  {res['t_peak']:.3f} s after ignition")
     print(f"noise floor:   {noise_N:.4f} N (1 std of baseline)")\
-
 
 def plot(t, thrust, thrust_corr, i_start, i_end, res, out_path):
     fig, ax = plt.subplots(figsize=(9, 5))
