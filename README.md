@@ -1,4 +1,4 @@
-# Solid Rocket Motor Test Stand
+# Solid Rocket Motor Test Stand DAQ
 
 Measures the thrust curve of 24mm solid rocket motor, then calculates total impulse, average thrust and specific impulse.
 
