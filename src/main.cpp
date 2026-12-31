@@ -2,7 +2,7 @@
 #include <Wire.h>
 #include "SparkFun_Qwiic_Scale_NAU7802_Arduino_Library.h"
 
-#define SIMULATE 1                 // Simulate mode: 1 = potentiometer, 0 = NAU7802
+#define SIMULATE 0                 // Simulate mode: 1 = potentiometer, 0 = NAU7802
 const uint32_t PERIOD_US = 3125;   // 1 / 320 Hz
 
 NAU7802 scale;

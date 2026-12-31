@@ -6,3 +6,11 @@
 .vscode/
 __pycache__/
 .venv/
+data/cal1.csv
+data/cal2.csv
+data/cal3.csv
+data/cal4.csv
+data/cal5.csv
+data/cal6.csv
+data/cal7.csv
+python/calibrate.py

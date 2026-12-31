@@ -5,7 +5,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 g = 9.81            # m/s^2
-k = 3100            # calibration constant, counts per newton
+k = 22677.1         # calibration constant, counts per newton
 baseline_t = 5      # seconds, time of baseline measurement
 burn_thresh = 0.05  # burn = thrust above 5% of peak thrust
 mp = 0.024          # propellant mass, kg

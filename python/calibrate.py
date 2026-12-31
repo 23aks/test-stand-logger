@@ -32,13 +32,11 @@ def load(path):
 
 
 def drift(x):
-    """How far the signal wanders: spread of the averages of 6 equal chunks."""
     means = [np.mean(chunk) for chunk in np.array_split(x, 6)]
     return max(means) - min(means)
 
 
 def added_counts(t, raw, name):
-    """Loaded average minus empty average for one recording."""
     if t[-1] < 2 * window + 1:
         sys.exit(f"{name}: only {t[-1]:.1f} s long, need at least {2 * window + 1} s")
 
@@ -53,7 +51,6 @@ def added_counts(t, raw, name):
 
 
 def fit(F, counts):
-    """Fit counts = k*F + offset. Also return each point's miss, in newtons."""
     k, offset = np.polyfit(F, counts, 1)
     miss = (counts - (k * F + offset)) / k
     return k, offset, miss
@@ -105,7 +102,7 @@ if __name__ == "__main__":
 
     counts = []
     for name in table["file"]:
-        t, raw = load(path.parent / name)     # recordings sit next to the table
+        t, raw = load(path.parent / name)
         counts.append(added_counts(t, raw, name))
     counts = np.array(counts)
 
