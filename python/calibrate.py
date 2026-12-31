@@ -8,8 +8,7 @@ edit calibration.csv, lists logger file and mass placed on the stand:
     test002.csv,0.512
     test003.csv,1.034
 
-Procedure: stand empty ~5 s, place the weight, hold ~5 s, then stop
-logging BEFORE taking the weight off.
+Procedure: stand empty ~5 s, place the weight, hold ~5 s, then stop logging BEFORE taking the weight off.
 """
 
 import sys
